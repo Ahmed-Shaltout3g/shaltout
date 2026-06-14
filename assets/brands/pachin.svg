@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#2e0a0a" stroke="#e31b23" stroke-width="2"/>
+  <text x="60" y="48" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="24" fill="#e31b23">PACHIN</text>
+  <text x="60" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="11" fill="#ffffff" opacity="0.7">PAINTS</text>
+  <rect x="30" y="80" width="60" height="3" rx="1.5" fill="#e31b23" opacity="0.5"/>
+</svg>
