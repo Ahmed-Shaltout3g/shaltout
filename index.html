@@ -105,12 +105,6 @@
 
       <!-- Navigation Menu -->
       <nav class="main-navigation" role="navigation" aria-label="القائمة الرئيسية">
-        <button id="navToggle" class="nav-menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="فتح قائمة التنقل">
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-        </button>
-        
         <ul id="navLinks" class="nav-links-list">
           <li><a href="#hero" class="nav-item-link active">الرئيسية</a></li>
           <li><a href="#about" class="nav-item-link">من نحن</a></li>
@@ -119,20 +113,25 @@
           <li><a href="#why" class="nav-item-link">لماذا نحن</a></li>
           <li><a href="#gallery" class="nav-item-link">معرضنا</a></li>
           <li><a href="#contact" class="nav-item-link">اتصل بنا</a></li>
-          <li>
-            <button id="searchOpen" class="nav-search-btn btn-glow-hover" aria-label="ابحث في المتجر" title="بحث (Ctrl+K)">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            </button>
-          </li>
-          <li>
-            <button id="themeToggle" class="theme-switcher-btn" aria-label="تبديل وضع الإضاءة" title="تبديل الوضع الليلي / النهاري">
-              <span class="theme-icon-dark">🌙</span>
-              <span class="theme-icon-light">☀️</span>
-            </button>
-          </li>
         </ul>
+
+        <div class="navbar-controls">
+          <button id="searchOpen" class="nav-search-btn btn-glow-hover" aria-label="ابحث في المتجر" title="بحث (Ctrl+K)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button id="themeToggle" class="theme-switcher-btn" aria-label="تبديل وضع الإضاءة" title="تبديل الوضع الليلي / النهاري">
+            <span class="theme-icon-dark">🌙</span>
+            <span class="theme-icon-light">☀️</span>
+          </button>
+          <button id="navToggle" class="nav-menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="فتح قائمة التنقل">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </div>
       </nav>
     </div>
+    <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
   </header>
 
   <!-- Custom Cursor Glow -->
@@ -894,9 +893,11 @@
         <span class="product-popup-icon" id="popupIcon"></span>
         <h3 class="product-popup-title" id="popupTitle"></h3>
       </div>
-      <p class="product-popup-desc" id="popupDesc"></p>
-      <p class="product-popup-count" id="popupCount"></p>
-      <div class="product-popup-items" id="popupItems"></div>
+      <div class="product-popup-body">
+        <p class="product-popup-desc" id="popupDesc"></p>
+        <p class="product-popup-count" id="popupCount"></p>
+        <div class="product-popup-items" id="popupItems"></div>
+      </div>
       <div class="product-popup-actions">
         <a href="https://wa.me/201200334764" target="_blank" rel="noopener" class="btn btn-secondary-whatsapp product-popup-btn">
           <span class="btn-text">اطلب عبر واتساب</span>

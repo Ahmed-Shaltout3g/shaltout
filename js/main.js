@@ -125,28 +125,50 @@
      ========================================================================== */
   const navToggle = $("#navToggle");
   const navLinks = $("#navLinks");
+  const navBackdrop = $("#navBackdrop");
   const navItems = $$(".nav-item-link");
 
+  function setNavOpen(isOpen) {
+    if (!navLinks || !navToggle) return;
+
+    navLinks.classList.toggle("open", isOpen);
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+    navBackdrop?.classList.toggle("visible", isOpen);
+    navBackdrop?.setAttribute("aria-hidden", String(!isOpen));
+    document.body.classList.toggle("nav-open", isOpen);
+  }
+
   if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.contains("open");
-      navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", !isOpen);
+    navToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setNavOpen(!navLinks.classList.contains("open"));
     });
 
-    // Close menu when clicking link in mobile view
+    navBackdrop?.addEventListener("click", () => setNavOpen(false));
+
     navItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
+      item.addEventListener("click", () => setNavOpen(false));
     });
 
-    // Close menu when clicking outside of nav area
     document.addEventListener("click", (e) => {
-      if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
-        navLinks.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
+      if (window.innerWidth > 1200) return;
+      const target = e.target;
+      if (
+        navLinks.classList.contains("open") &&
+        !navToggle.contains(target) &&
+        !navLinks.contains(target)
+      ) {
+        setNavOpen(false);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1200) setNavOpen(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) {
+        setNavOpen(false);
       }
     });
   }
@@ -740,8 +762,10 @@
 
   function openSearchModal() {
     if (!searchModal) return;
+    setNavOpen(false);
     previousFocusedElement = document.activeElement;
     searchModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
     if (searchInput) {
       searchInput.value = "";
       setTimeout(() => searchInput.focus(), 150);
@@ -749,13 +773,13 @@
     searchResults.innerHTML =
       '<div style="color:var(--text-muted);text-align:center;padding:12px;">ابدأ بالكتابة للبحث في الأقسام والمنتجات...</div>';
 
-    // Trap focus inside modal
     document.addEventListener("keydown", trapFocusListener);
   }
 
   function closeSearchModal() {
     if (!searchModal) return;
     searchModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
     document.removeEventListener("keydown", trapFocusListener);
     if (previousFocusedElement) {
       previousFocusedElement.focus();
@@ -1011,6 +1035,7 @@
   function openProductPopup(card) {
     if (!productPopupModal) return;
 
+    setNavOpen(false);
     previousProductFocus = document.activeElement;
 
     const icon =
@@ -1048,8 +1073,11 @@
       }
     }
 
+    const popupBody = productPopupModal.querySelector(".product-popup-body");
+    if (popupBody) popupBody.scrollTop = 0;
+
     productPopupModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
 
     setTimeout(() => {
       if (productPopupClose) productPopupClose.focus();
@@ -1062,7 +1090,7 @@
     if (!productPopupModal) return;
 
     productPopupModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    document.body.classList.remove("modal-open");
     document.removeEventListener("keydown", productPopupEscListener);
 
     if (previousProductFocus) {
