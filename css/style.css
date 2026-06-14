@@ -76,6 +76,9 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -606,6 +609,12 @@ body.modal-open {
   z-index: 1;
   transition: width 0.2s, height 0.2s;
   will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow-element {
+    display: none;
+  }
 }
 [data-theme="light"] .cursor-glow-element {
   background: radial-gradient(circle, rgba(var(--primary-orange-rgb), 0.03) 0%, rgba(var(--primary-gold-rgb), 0.01) 50%, rgba(0, 0, 0, 0) 70%);
@@ -2577,27 +2586,17 @@ body.modal-open {
     height: 36px;
   }
 
-  /* Popups — tablet/mobile shared */
-  .product-popup-card {
-    width: 94%;
-    padding: 32px 24px 28px;
-  }
-
-  .product-popup-title {
-    font-size: 1.35rem;
-  }
-
-  .search-modal-sheet-card {
-    width: 94%;
-    padding: 28px 20px;
-  }
-  
   .container {
     padding: 0 16px;
   }
   
   .section-padding {
     padding: 60px 0;
+  }
+
+  .hero-section {
+    min-height: 100dvh;
+    min-height: 100vh;
   }
   
   .hero-main-title {
